@@ -5,7 +5,6 @@ edition = "2024"
 description = "CLI for matching paths against glob patterns and explaining .gitignore rules"
 license = "MIT"
 repository = "https://github.com/stefan-vatov/globmatch"
-homepage = "https://github.com/stefan-vatov/globmatch"
 
 [[bin]]
 name = "globmatch"

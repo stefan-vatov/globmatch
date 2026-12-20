@@ -19,11 +19,16 @@ fn filter(pattern: &str, input: &[u8]) -> io::Result<Output> {
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()?;
-    child
+    let mut stdin = child
         .stdin
         .take()
-        .ok_or_else(|| io::Error::other("expected piped stdin"))?
-        .write_all(input)?;
+        .ok_or_else(|| io::Error::other("expected piped stdin"))?;
+    if let Err(error) = stdin.write_all(input)
+        && error.kind() != io::ErrorKind::BrokenPipe
+    {
+        return Err(error);
+    }
+    drop(stdin);
     child.wait_with_output()
 }
 

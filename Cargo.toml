@@ -5,7 +5,6 @@ edition = "2024"
 description = "Zero-dependency Rust POSIX glob matcher and ordered .gitignore ruleset engine"
 license = "MIT"
 repository = "https://github.com/stefan-vatov/globmatch"
-homepage = "https://github.com/stefan-vatov/globmatch"
 readme = "README.md"
 keywords = ["glob", "gitignore", "pattern", "matching", "cli"]
 categories = ["filesystem", "text-processing", "command-line-utilities"]
