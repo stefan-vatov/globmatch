@@ -1,0 +1,22 @@
+[package]
+name = "globmatch"
+version = "0.1.0"
+edition = "2024"
+description = "Zero-dependency Rust POSIX glob matcher and ordered .gitignore ruleset engine"
+license = "MIT"
+repository = "https://github.com/stefan-vatov/globmatch"
+homepage = "https://github.com/stefan-vatov/globmatch"
+readme = "README.md"
+keywords = ["glob", "gitignore", "pattern", "matching", "cli"]
+categories = ["filesystem", "text-processing", "command-line-utilities"]
+
+[workspace]
+members = ["cli"]
+default-members = [".", "cli"]
+
+[dependencies]
+
+[lints.clippy]
+expect_used = "deny"
+panic = "deny"
+unwrap_used = "deny"

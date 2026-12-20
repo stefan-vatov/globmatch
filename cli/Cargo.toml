@@ -1,0 +1,26 @@
+[package]
+name = "globmatch-cli"
+version = "0.1.0"
+edition = "2024"
+description = "CLI for matching paths against glob patterns and explaining .gitignore rules"
+license = "MIT"
+repository = "https://github.com/stefan-vatov/globmatch"
+homepage = "https://github.com/stefan-vatov/globmatch"
+
+[[bin]]
+name = "globmatch"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+globmatch = { path = "..", version = "0.1.0" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints.clippy]
+expect_used = "deny"
+panic = "deny"
+unwrap_used = "deny"
